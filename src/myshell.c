@@ -8,13 +8,17 @@
 #include "myshell.h"
 #include <dirent.h>
 
+// These are the necessary header files
+
 extern char **environ;
 
 void init_shell() {
-   // No specification needed for now
+   // No specification
+   // This could be used for initialization but i havent used it
 }
 
 void display_prompt() {
+   // This function diplayes the prompt using ">"
    char cwd[MAX_PROMPT];
    if (getcwd(cwd, sizeof(cwd)) != NULL) {
       printf("%s> ", cwd);
@@ -51,23 +55,26 @@ void environ_command() {
 }
 
 void echo_command(char *text) {
+   // This function is the echo command and prints out the user input
    printf("%s\n", text);
 }
 
 void help_command() {
-    printf("This is Toms help message.\n");
+   // This is the help command. Displays a message when invoked
+   printf("This is Toms help message.\n");
 }
 
 void pause_command() {
+   // The pause command when inputted displays the statement below.
    printf("Press Enter to resume...\n");
    getchar();
 }
 
 void process_input(char *input) {
-   // Remove trailing newline character
+   // This remove any trailing newline characters
    input[strcspn(input, "\n")] = '\0';
 
-   // Tokenize input
+   // Tokenize input, takes the input string into seperate arguments.
    char *args[MAX_ARGS];
    char *token = strtok(input, " ");
    int argc = 0;
@@ -77,7 +84,7 @@ void process_input(char *input) {
    }
    args[argc] = NULL;
 
-   // Check for internal commands
+   // Checks for internal commands
    if (strcmp(args[0], "cd") == 0) {
       if (argc == 1) {
          // No argument provided, change to home directory
@@ -86,6 +93,8 @@ void process_input(char *input) {
          // Change directory to the specified path
          chdir(args[1]);
       }
+   // These else if statements use strcmp to see what the user wants
+   // and based of the command envokes the specified function for it
    } else if (strcmp(args[0], "clr") == 0) {
       system("clear");
    } else if (strcmp(args[0], "dir") == 0) {
@@ -130,6 +139,7 @@ int main(int argc, char *argv[]) {
    init_shell();
 
    // Check if in batch mode
+   // Not fully sure if this works
    if (argc == 2) {
    FILE *batchfile = fopen(argv[1], "r");
       if (batchfile == NULL) {
@@ -137,7 +147,7 @@ int main(int argc, char *argv[]) {
          exit(EXIT_FAILURE);
       }
 
-      // Read commands from batch file
+      // Read the commands from batch file
       while (fgets(input, MAX_INPUT, batchfile)) {
          process_input(input);
       }
