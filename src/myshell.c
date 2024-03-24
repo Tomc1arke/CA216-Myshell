@@ -61,7 +61,22 @@ void echo_command(char *text) {
 
 void help_command() {
    // This is the help command. Displays a message when invoked
-   printf("This is Toms help message.\n");
+   //printf("This is Toms help message.\n");
+   // Open the user manual file for reading
+   FILE *file = fopen("../manual/readme", "r");
+   if (file == NULL) {
+      printf("Error: Failed to open user manual file.\n");
+      return;
+   }
+
+   // Read and print the content of the user manual
+   int c;
+   while ((c = fgetc(file)) != EOF) {
+      putchar(c);
+   }
+
+   // Close the file
+   fclose(file);
 }
 
 void pause_command() {
