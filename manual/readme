@@ -1,0 +1,23 @@
+# myshell - A Simple Shell Implementation
+
+## Description
+
+myshell is a simple shell implementation written in C that provides basic shell functionalities such as executing commands, environment variable management, I/O redirection, and background execution.
+
+## Features
+
+- Supports internal commands: `cd`, `clr`, `dir`, `environ`, `echo`, `help`, `pause`, and `quit`.
+- Handles other commands by forking and execing as child processes.
+- Supports batch mode for processing commands from a file.
+- Implements I/O redirection on stdin and/or stdout.
+- Supports background execution of programs.
+- Displays the current directory in the command line prompt.
+- Properly handles errors and edge cases.
+
+## Usage
+
+To compile the shell, simply run `make`:
+
+- Tom Clarke
+- Student Number: 22388923
+I acknowledge the DCU Academic Integrity Policy
