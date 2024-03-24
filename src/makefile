@@ -4,12 +4,14 @@
 CC = gcc
 CFLAGS = -Wall -Wextra
 
-# Define targets and dependencies
+# This defines the targets and dependencies
 all: myshell
 
+# This is the target to build the myshell executable
 myshell: myshell.o utility.o
 	$(CC) $(CFLAGS) -o myshell myshell.o utility.o
 
+# These are dependancy rules
 myshell.o: myshell.c myshell.h
 	$(CC) $(CFLAGS) -c myshell.c
 
