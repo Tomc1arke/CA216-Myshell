@@ -1,22 +1,68 @@
 # myshell - A Simple Shell Implementation
+This is Toms user manual
+## Genereal description
 
-## Description
+myshell is a shell implementation that i wrote in C that provides basic shell functionalities such as executing commands, environment variable management, I/O redirection, and background execution.
+It features a makefile and three source files: myshell.c, utility.c and myshell.h.
 
-myshell is a simple shell implementation written in C that provides basic shell functionalities such as executing commands, environment variable management, I/O redirection, and background execution.
+## Description of operation and commands
 
-## Features
+cd: This changes the working environment
+- Usage: cd <directory>
+- Example: cd Toms-documents
 
-- Supports internal commands: `cd`, `clr`, `dir`, `environ`, `echo`, `help`, `pause`, and `quit`.
-- Handles other commands by forking and execing as child processes.
-- Supports batch mode for processing commands from a file.
-- Implements I/O redirection on stdin and/or stdout.
-- Supports background execution of programs.
-- Displays the current directory in the command line prompt.
-- Properly handles errors and edge cases.
+clr: This clears the screen.
+- Usage: clr
+
+dir: This list the contents of a directory.
+- Usage: dir <directory>
+- Example: dir myFolder
+
+environ: Lists all the environment variables.
+Usage: environ
+
+echo: Displays a message on the screen.
+Usage: echo <message>
+Example: echo Hello, Tom!
+
+help: Displays the user manual.
+Usage: help
+
+pause: Pauses the operation until Enter is pressed.
+Usage: pause
+
+quit: Exits the shell.
+Usage: quit
+
+# Environment concepts
+
+This refers to the environment variables in the shell which will affect the behaviour
+of programs executed in the shell. The environ command in this shell allows users to 
+view the current environment variables.
+
+# I/O Redirection
+
+This shell supports input/output redirection, which essentially allows users to redirect
+the standard input (stdin) and output streams of commands to or from files.
+The redirection symbols <, >, and >> are used to specify the direction of the data flow.
+ - <: Redirects standard input from a file.
+ - >: Redirects standard output to a file, truncating the file if it exists.
+ - >>: Redirects standard output to a file, appending to the file if it exists.
+
+An example of this would be:
+ - programname arg1 arg2 < inputfile > outputfile
+
+# References
+1. Robbins, A., & Beebe, N. (2005). Learning the bash Shell: Unix Shell Programming O'Reilly Media.
+2. Robbins, A. (2002). Unix Power Tools. O'Reilly Media.
+3. IEEE Explore (1978). Unix time-sharing system: the unix shell 
+4. Marshall, A. (2019). Mastering Linux Shell Scripting: A practical guide to Linux command-line
+5. Bach, M. J. (1986). The Design of the UNIX Operating System. Pearson Education.
 
 ## Usage
 
-To compile the shell, simply run `make`:
+To compile the shell, simply run `make` in your terminal. Then running the command ./myshell.c should start the shell and you run
+the diferent commands mentioned.
 
 - Tom Clarke
 - Student Number: 22388923
